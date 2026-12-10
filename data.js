@@ -1,6 +1,17 @@
 // لإضافة ستايل جديد: انسخ كتلة وحدة من الكتل تحت وعدّل عليها. status: accepted | testing | backup | rejected
-window.IMGFILES = ["img-toonflow.js", "img-motionkit-local.js", "img-motionkit-reel.js"];
+window.IMGFILES = ["img-toonflow.js", "img-motionkit-local.js", "img-motionkit-reel.js", "img-materialquest.js"];
 window.STYLES = [
+  {
+    id: "materialquest",
+    name: "Material Quest",
+    status: "testing",
+    note: "قيد التجربة، مو معتمد",
+    desc: "ستايل لعبة قديمة برسوم بكسل، ومراحل بتتقدّم مع الشرح، والراوي بصندوق حوار.",
+    tags: ["بكسل", "لعبة", "غامق", "قيد التجربة"],
+    images: ["materialquest"],
+    videos: [],
+    links: []
+  },
   {
     id: "motionkit",
     name: "MotionKit",
