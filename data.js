@@ -20,7 +20,7 @@ window.STYLES = [
     tags: ["ستيك مان", "احتياطي"],
     images: [],
     videos: [],
-    links: []
+    links: [{ t: "المشروع على GitHub", u: "https://github.com/kaomei/stickman-video-director" }]
   },
   {
     id: "whiteboard",
