@@ -67,8 +67,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px}
 <footer>تُضاف الستايلات الجديدة أول بأول</footer>
 </div>
 <div class="modal" id="m"><div class="sheet" id="s"></div></div>
-<script src="data.js"></script>
-<script>(window.IMGFILES||[]).forEach(function(f){document.write('<script src="'+f+'"><\/script>')})</script>
+<script>var V=Math.floor(Date.now()/60000);document.write('<script src="data.js?v='+V+'"><\/script>')</script>
+<script>(window.IMGFILES||[]).forEach(function(f){document.write('<script src="'+f+'?v='+V+'"><\/script>')})</script>
 <script>
 const ST={accepted:{n:"مقبول",c:"#39ffb0"},testing:{n:"قيد التجربة",c:"#ffd23f"},backup:{n:"احتياطي",c:"#6ea8ff"},rejected:{n:"مرفوض",c:"#ff5d73"}};
 const ORDER=["accepted","testing","backup","rejected"];
