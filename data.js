@@ -1,5 +1,17 @@
 // لإضافة ستايل جديد: انسخ كتلة وحدة من الكتل تحت وعدّل عليها. status: accepted | testing | backup | rejected
+window.IMGFILES = ["img-toonflow.js", "img-motionkit-local.js", "img-motionkit-reel.js"];
 window.STYLES = [
+  {
+    id: "motionkit",
+    name: "MotionKit",
+    status: "testing",
+    note: "مرشح المستوى الجديد",
+    desc: "ستايل غامق سينمائي: تايبوغرافي متحرك بمستوى استوديوهات، دعم عربي أصيل، ومفتوح المصدر. بيشتغل مباشرة على جهازنا، بدون شخصية راوي (نصوص ورسوم).",
+    tags: ["غامق", "تايبوغرافي", "عربي", "مفتوح المصدر", "قيد التجربة"],
+    images: ["motionkit-local", "motionkit-reel"],
+    videos: [],
+    links: [{ t: "المشروع على GitHub", u: "https://github.com/immousavi/motionkit" }]
+  },
   {
     id: "toonflow",
     name: "Toonflow",
