@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موقع الستايلات</title>
+<style>
+:root{--bg:#07090f;--card:#0f1422;--line:#1e2740;--tx:#e8ecf7;--mut:#8b96b5;--ac:#39ffb0;--ok:#39ffb0;--try:#ffd23f;--bk:#6ea8ff;--no:#ff5d73}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0;opacity:.55}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16px 80px}
+header{text-align:center;padding:28px 0 8px}
+h1{font-size:clamp(28px,6vw,50px);margin:0;background:linear-gradient(90deg,#39ffb0,#6ea8ff,#b48cff,#39ffb0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+header p{color:var(--mut);margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.chip{border:1px solid var(--line);background:#0c1120;color:var(--tx);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;transition:.25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--ac)}
+.chip.on{background:var(--ac);color:#04110b;border-color:var(--ac);font-weight:700}
+.search{width:100%;max-width:420px;margin:8px auto 0;display:block;background:#0c1120;border:1px solid var(--line);color:var(--tx);padding:11px 16px;border-radius:12px;font:inherit}
+.search:focus{outline:2px solid var(--ac)}
+.tree{position:relative;margin-top:28px;padding-inline-start:26px}
+.tree:before{content:"";position:absolute;inset-block:0;inset-inline-start:8px;width:2px;background:linear-gradient(var(--ac),#6ea8ff,#b48cff,transparent)}
+.branch{position:relative;margin:0 0 34px}
+.branch:before{content:"";position:absolute;inset-inline-start:-23px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}}
+.branch h2{margin:0 0 14px;font-size:20px;color:var(--c);display:flex;gap:10px;align-items:center}
+.branch h2 small{color:var(--mut);font-weight:400;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#121a2e,var(--card));border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;transform:translateY(18px);animation:in .6s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 10px 30px -10px var(--c)}
+.thumb{height:150px;background:#0a0f1c;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.07)}
+.ph{width:100%;height:100%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 40%,transparent),transparent 60%),#0a0f1c;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--c);animation:fl 5s ease-in-out infinite;letter-spacing:2px}
+@keyframes fl{50%{filter:brightness(1.4)}}
+.body{padding:14px 16px 16px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card h3{margin:0;font-size:18px}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.card p{color:var(--mut);font-size:14px;line-height:1.6;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags span{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--line);padding:2px 8px;border-radius:8px;margin:0 0 4px 4px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.modal{position:fixed;inset:0;z-index:5;background:rgba(3,5,10,.86);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.modal.on{display:flex}
+.sheet{background:#0d1324;border:1px solid var(--c);border-radius:18px;max-width:860px;width:100%;padding:20px;position:relative;animation:in .35s forwards;opacity:0;box-shadow:0 0 60px -20px var(--c)}
+.x{position:absolute;top:10px;inset-inline-start:12px;background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.sheet h2{margin:0 0 6px;padding-inline-start:44px}
+.sheet img{width:100%;border-radius:12px;margin:12px 0;border:1px solid var(--line)}
+.sheet video{width:100%;border-radius:12px;margin:12px 0;background:#000}
+.sheet .sec{color:var(--mut);font-size:13px;margin-top:14px}
+.sheet a{color:var(--ac)}
+.nov{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:14px;margin:10px 0;text-align:center}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+<header><h1>موقع الستايلات</h1><p>مرشّحات ستايل الفيديو: شو انقبل، شو انرفض، وشو لسه بالتجربة</p></header>
+<div class="bar" id="chips"></div>
+<input class="search" id="q" placeholder="ابحث باسم الستايل أو وصفه">
+<div class="tree" id="tree"></div>
+<footer>تُضاف الستايلات الجديدة أول بأول</footer>
+</div>
+<div class="modal" id="m"><div class="sheet" id="s"></div></div>
+<script src="data.js"></script>
+<script src="img-toonflow.js"></script>
+<script>
+const ST={accepted:{n:"مقبول",c:"#39ffb0"},testing:{n:"قيد التجربة",c:"#ffd23f"},backup:{n:"احتياطي",c:"#6ea8ff"},rejected:{n:"مرفوض",c:"#ff5d73"}};
+const ORDER=["accepted","testing","backup","rejected"];
+let flt="all",qs="";
+const IMG=window.IMG||{};const src=k=>IMG[k]||k;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chips=document.getElementById("chips");
+function drawChips(){const all=window.STYLES;chips.innerHTML=[["all","الكل",all.length],...ORDER.map(k=>[k,ST[k].n,all.filter(x=>x.status===k).length])].map(([k,n,c])=>`<button class="chip ${flt===k?"on":""}" data-k="${k}">${n} (${c})</button>`).join("")}
+chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;flt=b.dataset.k;render()};
+document.getElementById("q").oninput=e=>{qs=e.target.value.trim().toLowerCase();render()};
+function thumb(s){return s.images&&s.images[0]?`<img loading="lazy" alt="${esc(s.name)}" src="${src(s.images[0])}">`:`<div class="ph">${esc(s.name.slice(0,2).toUpperCase())}</div>`}
+function render(){drawChips();const t=document.getElementById("tree");let n=0,h="";
+ for(const k of ORDER){if(flt!=="all"&&flt!==k)continue;
+  const list=window.STYLES.filter(x=>x.status===k&&(!qs||(x.name+" "+x.desc+" "+(x.tags||[]).join(" ")).toLowerCase().includes(qs)));
+  if(!list.length)continue;
+  h+=`<section class="branch" style="--c:${ST[k].c}"><h2>${ST[k].n} <small>${list.length}</small></h2><div class="grid">`+list.map(s=>`<article class="card" style="--c:${ST[k].c};animation-delay:${(n++)*80}ms" data-id="${esc(s.id)}"><div class="thumb">${thumb(s)}</div><div class="body"><div class="row"><h3>${esc(s.name)}</h3><span class="badge">${s.note?esc(s.note):ST[k].n}</span></div><p>${esc(s.desc)}</p><div class="tags">${(s.tags||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`).join("")+`</div></section>`}
+ t.innerHTML=h||'<div class="empty">ما في نتائج</div>'}
+const M=document.getElementById("m"),S=document.getElementById("s");
+document.getElementById("tree").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const s=window.STYLES.find(x=>x.id===c.dataset.id);open_(s)};
+function open_(s){const k=ST[s.status];S.style.setProperty("--c",k.c);
+ S.innerHTML=`<button class="x" aria-label="إغلاق">✕</button><h2>${esc(s.name)}</h2><span class="badge" style="--c:${k.c}">${k.n}${s.note?" · "+esc(s.note):""}</span><p style="line-height:1.8">${esc(s.desc)}</p>
+ <div class="sec">لوحة الإطارات</div>${(s.images&&s.images.length)?s.images.map(i=>`<img alt="" src="${src(i)}">`).join(""):'<div class="nov">ما في صور لسه</div>'}
+ <div class="sec">فيديوهات السامبل</div>${(s.videos&&s.videos.length)?s.videos.map(v=>`<div>${esc(v.t||"")}</div><video controls preload="none" src="${esc(v.u)}"></video>`).join(""):'<div class="nov">ما في سامبل لسه</div>'}
+ ${(s.links&&s.links.length)?`<div class="sec">روابط</div>`+s.links.map(l=>`<div><a target="_blank" rel="noopener" href="${esc(l.u)}">${esc(l.t)}</a></div>`).join(""):""}`;
+ M.classList.add("on");document.body.style.overflow="hidden"}
+function close_(){M.classList.remove("on");document.body.style.overflow=""}
+M.onclick=e=>{if(e.target===M||e.target.closest(".x"))close_()};
+addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
+render();
+// animated background
+(()=>{const c=document.getElementById("bg"),x=c.getContext("2d");let w,h,p=[];
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;p=Array.from({length:Math.min(60,w/18|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+ rs();addEventListener("resize",rs);
+ (function f(){x.clearRect(0,0,w,h);for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;x.fillStyle="#39ffb0";x.fillRect(a.x,a.y,2,2)}
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=Math.hypot(p[i].x-p[j].x,p[i].y-p[j].y);if(d<120){x.strokeStyle="rgba(110,168,255,"+(1-d/120)*.25+")";x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.stroke()}}
+  requestAnimationFrame(f)})()})();
+</script>
+</body>
+</html>
